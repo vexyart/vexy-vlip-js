@@ -13,15 +13,15 @@ of [github.com/vexyart/vexy-vlip-js](https://github.com/vexyart/vexy-vlip-js).
 
 ## npm scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the Vite development server. |
-| `npm run build` | Two Vite passes: `VEXY_BUILD=element` writes `dist/vexy-vlip.element.js` (ES module that registers `<vexy-vlip>`), then `VEXY_BUILD=global` writes `dist/vexy-vlip.global.js` (IIFE that sets `window.VexyVlip`). Both with source maps. |
-| `npm run preview` | `vite preview`. |
-| `npm run test:unit` | `node --test`: pure-logic tests in `tests/*.test.js` for the parser, segments and cards. No browser. |
-| `npm run test:e2e` | `node tests/e2e/run-e2e.mjs`: drives `tests/fixtures/player.html` in Chromium with the Playwright library. |
-| `npm test` | Unit tests, then end-to-end tests. |
-| `npm run build:docs` | Copy the `dist/` bundles and the `testdata/` media into `src_docs/md/`, and stamp cache-busting hashes into the demo pages. |
+| Command              | What it does                                                                                                                                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`        | Start the Vite development server.                                                                                                                                                                                                       |
+| `npm run build`      | Two Vite passes: `VEXY_BUILD=element` writes `dist/vexy-vlip.element.js` (ES module that registers `<vexy-vlip>`), then `VEXY_BUILD=global` writes `dist/vexy-vlip.global.js` (IIFE that sets `window.VexyVlip`). Both with source maps. |
+| `npm run preview`    | `vite preview`.                                                                                                                                                                                                                          |
+| `npm run test:unit`  | `node --test`: pure-logic tests in `tests/*.test.js` for the parser, segments and cards. No browser.                                                                                                                                     |
+| `npm run test:e2e`   | `node tests/e2e/run-e2e.mjs`: drives `tests/fixtures/player.html` in Chromium with the Playwright library.                                                                                                                               |
+| `npm test`           | Unit tests, then end-to-end tests.                                                                                                                                                                                                       |
+| `npm run build:docs` | Copy the `dist/` bundles and the `testdata/` media into `src_docs/md/`, and stamp cache-busting hashes into the demo pages.                                                                                                              |
 
 `dist/` is not committed. The `prepack` script runs `npm run build`, so
 `npm pack` and `npm publish` always ship fresh bundles.
@@ -30,11 +30,11 @@ of [github.com/vexyart/vexy-vlip-js](https://github.com/vexyart/vexy-vlip-js).
 
 The root `build.sh` accepts one target:
 
-| Command | Steps |
-| --- | --- |
-| `./build.sh` or `./build.sh all` | Unit tests, bundles, demo assets, documentation site. |
-| `./build.sh package` | Unit tests and bundles. |
-| `./build.sh docs` | Bundles, demo assets (`npm run build:docs`), then `src_docs/build.sh`. |
+| Command                          | Steps                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| `./build.sh` or `./build.sh all` | Unit tests, bundles, demo assets, documentation site.                  |
+| `./build.sh package`             | Unit tests and bundles.                                                |
+| `./build.sh docs`                | Bundles, demo assets (`npm run build:docs`), then `src_docs/build.sh`. |
 
 ## Documentation site
 

@@ -21,7 +21,7 @@ The single design sentence that bounds scope:
 Everything outside that sentence (transcoding, streaming, analytics, editing)
 is out of scope.
 
----
+______________________________________________________________________
 
 ## 1. Background & architecture decision
 
@@ -52,7 +52,7 @@ segment playback (§6) is achieved natively by driving `currentTime` on a
 `requestAnimationFrame` loop. MediaBunny is noted as a possible future
 enhancement only.
 
----
+______________________________________________________________________
 
 ## 2. Cue payload format
 
@@ -71,13 +71,13 @@ Click the **Export** button in the toolbar.
 
 Plain text honours **native WebVTT cue settings** for placement:
 
-| Cue setting | Meaning in Vexy Vlip |
-| --- | --- |
-| `position:N%` | Horizontal anchor of the card (relative to video width). |
-| `line:N%` | Vertical anchor of the card (relative to video height). `line` integers are interpreted as percentage-ish lines from the top. |
-| `size:N%` | Card width as a percentage of video width. |
-| `align:start\|center\|end` | Text alignment inside the card **and** the anchor edge. |
-| `vertical:rl\|lr` | Reserved; cards remain horizontal (setting is ignored for layout but preserved). |
+| Cue setting                | Meaning in Vexy Vlip                                                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `position:N%`              | Horizontal anchor of the card (relative to video width).                                                                      |
+| `line:N%`                  | Vertical anchor of the card (relative to video height). `line` integers are interpreted as percentage-ish lines from the top. |
+| `size:N%`                  | Card width as a percentage of video width.                                                                                    |
+| `align:start\|center\|end` | Text alignment inside the card **and** the anchor edge.                                                                       |
+| `vertical:rl\|lr`          | Reserved; cards remain horizontal (setting is ignored for layout but preserved).                                              |
 
 Plain-text cards inherit the player's default card style (set via options / CSS
 custom properties). A tiny inline markdown subset is supported in text:
@@ -98,31 +98,31 @@ WEBVTT
 
 JSON card fields (all optional except one of `text`/`html`):
 
-| Field | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `text` | string | — | Plain text + markdown subset. Mutually exclusive-ish with `html`. |
-| `html` | string | — | Trusted HTML (author-controlled VTT). Sanitised only if `sanitize` option on. |
-| `x` | number/string | derived | Horizontal anchor; number = % of width, string = CSS length. |
-| `y` | number/string | derived | Vertical anchor; number = % of height, string = CSS length. |
-| `w` | number/string | `auto` (≤`cardMaxWidth`) | Card width. |
-| `anchor` | enum | `center` | `top-left`…`bottom-right`, `center`, `top`, `bottom`, `left`, `right`. Which point of the card sits at (x,y). |
-| `align` | enum | `start` | Text alignment inside the card. |
-| `bg` | string | option | Card background (any CSS color / gradient). |
-| `fg` | string | option | Foreground (text) color. |
-| `font` | string | option | CSS `font` shorthand or family. |
-| `padding` | string | option | CSS padding. |
-| `radius` | number/string | option | Border radius. |
-| `border` | string | option | CSS border. |
-| `shadow` | string | option | CSS box-shadow. |
-| `opacity` | number | `1` | Backdrop opacity helper (applied to bg only when bg is a solid color). |
-| `class` | string | — | Extra class name(s) added to the card for app CSS. |
-| `enter` / `exit` | enum | `fade` | Per-card transition override (`fade`, `slide-up`, `slide-down`, `none`). |
+| Field            | Type          | Default                  | Notes                                                                                                         |
+| ---------------- | ------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `text`           | string        | —                        | Plain text + markdown subset. Mutually exclusive-ish with `html`.                                             |
+| `html`           | string        | —                        | Trusted HTML (author-controlled VTT). Sanitised only if `sanitize` option on.                                 |
+| `x`              | number/string | derived                  | Horizontal anchor; number = % of width, string = CSS length.                                                  |
+| `y`              | number/string | derived                  | Vertical anchor; number = % of height, string = CSS length.                                                   |
+| `w`              | number/string | `auto` (≤`cardMaxWidth`) | Card width.                                                                                                   |
+| `anchor`         | enum          | `center`                 | `top-left`…`bottom-right`, `center`, `top`, `bottom`, `left`, `right`. Which point of the card sits at (x,y). |
+| `align`          | enum          | `start`                  | Text alignment inside the card.                                                                               |
+| `bg`             | string        | option                   | Card background (any CSS color / gradient).                                                                   |
+| `fg`             | string        | option                   | Foreground (text) color.                                                                                      |
+| `font`           | string        | option                   | CSS `font` shorthand or family.                                                                               |
+| `padding`        | string        | option                   | CSS padding.                                                                                                  |
+| `radius`         | number/string | option                   | Border radius.                                                                                                |
+| `border`         | string        | option                   | CSS border.                                                                                                   |
+| `shadow`         | string        | option                   | CSS box-shadow.                                                                                               |
+| `opacity`        | number        | `1`                      | Backdrop opacity helper (applied to bg only when bg is a solid color).                                        |
+| `class`          | string        | —                        | Extra class name(s) added to the card for app CSS.                                                            |
+| `enter` / `exit` | enum          | `fade`                   | Per-card transition override (`fade`, `slide-up`, `slide-down`, `none`).                                      |
 
 When `x`/`y`/`w` are omitted, placement falls back to the cue's native
 `position`/`line`/`size`/`align` settings, then to the player default
 (`anchor: bottom`, centered, `y: 86%`).
 
----
+______________________________________________________________________
 
 ## 3. Public API
 
@@ -153,16 +153,16 @@ it. Passing an existing `<video>` element adopts it instead of creating one.
 
 **Methods**
 
-| Method | Description |
-| --- | --- |
+| Method                            | Description                                                             |
+| --------------------------------- | ----------------------------------------------------------------------- |
 | `play()` / `pause()` / `toggle()` | Playback. In stepped mode `play()` advances toward the next stop point. |
-| `next()` / `prev()` | Jump to next/previous segment (stepped: play-to/seek). |
-| `seekTo(time)` / `goToSegment(i)` | Programmatic navigation. |
-| `setMode(mode)` | Switch between `continuous`/`stepped` live. |
-| `setEasing(easing)` | Change segment easing. |
-| `showCard(i)` / `hideCard()` | Manual card control. |
-| `getSegments()` | Parsed segment array (read-only copy). |
-| `destroy()` | Remove DOM, listeners, rVFC handles. |
+| `next()` / `prev()`               | Jump to next/previous segment (stepped: play-to/seek).                  |
+| `seekTo(time)` / `goToSegment(i)` | Programmatic navigation.                                                |
+| `setMode(mode)`                   | Switch between `continuous`/`stepped` live.                             |
+| `setEasing(easing)`               | Change segment easing.                                                  |
+| `showCard(i)` / `hideCard()`      | Manual card control.                                                    |
+| `getSegments()`                   | Parsed segment array (read-only copy).                                  |
+| `destroy()`                       | Remove DOM, listeners, rVFC handles.                                    |
 
 **Properties (getters):** `segments`, `currentSegment`, `currentTime`,
 `duration`, `mode`, `playing`, `ready`.
@@ -192,7 +192,7 @@ the host (see §4.3). Slotted `<video>`/`<track>` are adopted if present.
 Exposes `window.VexyVlip` (the class, with `.Element` and `.version`
 properties) and auto-registers `<vexy-vlip>`. Single `<script src="vexy-vlip.global.js">`.
 
----
+______________________________________________________________________
 
 ## 4. DOM & rendering
 
@@ -230,7 +230,7 @@ Per-cue JSON fields override these via inline styles. The web component scopes
 styles in Shadow DOM; the class build injects a single `<style>` once into the
 document head (idempotent).
 
----
+______________________________________________________________________
 
 ## 5. Playback engine
 
@@ -253,11 +253,11 @@ Sequence per IDEA §6:
 
 1. Start paused (or at `startAt`). No card, or the card for the current segment
    if `startAt` lands inside one.
-2. **Advance** (click / Space / `play()`): hide current card, `video.play()`.
-3. A per-frame watcher (rVFC, fallback rAF) compares `currentTime` to the next
+1. **Advance** (click / Space / `play()`): hide current card, `video.play()`.
+1. A per-frame watcher (rVFC, fallback rAF) compares `currentTime` to the next
    stop point. On crossing: `video.pause()`, snap `currentTime` to the stop
    point, show that segment's card, emit `stop` + `cardshow`.
-4. After the **last** card, the next advance plays to the end and emits `ended`.
+1. After the **last** card, the next advance plays to the end and emits `ended`.
 
 Drift handling: stop slightly defensively (`currentTime + frameSlack >= target`)
 then snap, to avoid overshoot on coarse `timeupdate`.
@@ -267,7 +267,7 @@ then snap, to avoid overshoot on coarse `timeupdate`.
 Native `play()`; the frame watcher only swaps cards on cue enter/exit. Clicking
 toggles play/pause. Cards do not block playback.
 
----
+______________________________________________________________________
 
 ## 6. Eased segment playback (optional)
 
@@ -285,7 +285,7 @@ both modes) is driven manually:
 
 Easing is **off by default** (`linear` → native playback with audio).
 
----
+______________________________________________________________________
 
 ## 7. Accessibility & input
 
@@ -298,7 +298,7 @@ Easing is **off by default** (`linear` → native playback with audio).
 - Respects `prefers-reduced-motion` (disables card transitions and forces
   `linear` easing).
 
----
+______________________________________________________________________
 
 ## 8. Build, packaging, deployment
 
@@ -327,9 +327,9 @@ Easing is **off by default** (`linear` → native playback with audio).
 ## 9. Encoding checklist for source videos
 
 1. **Faststart**: `ffmpeg -i in -movflags +faststart out.mp4` (instant metadata).
-2. **Short GOP / all-intra for scrub-heavy clips** so eased seeking is smooth.
-3. H.264/AAC MP4 for the broadest playback; provide `poster` for first paint.
-4. Keep tutorial clips short (≤60 s) — Vexy Vlip is for explainers, not feature films.
+1. **Short GOP / all-intra for scrub-heavy clips** so eased seeking is smooth.
+1. H.264/AAC MP4 for the broadest playback; provide `poster` for first paint.
+1. Keep tutorial clips short (≤60 s) — Vexy Vlip is for explainers, not feature films.
 
 ## 10. Non-goals
 

@@ -1,12 +1,10 @@
 # this_file: .github/workflows/ci.yml
 # Unit tests, build, and browser e2e on every push / PR.
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
-
 jobs:
   test:
     runs-on: ubuntu-latest

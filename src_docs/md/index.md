@@ -36,10 +36,10 @@ shows "Export" in bold.
 
 ## Two playback modes
 
-| Mode | Behaviour |
-| --- | --- |
-| `continuous` (default) | The video plays normally. Each card appears at its cue start and disappears at its cue end. |
-| `stepped` | The video plays to the start of the next cue, pauses, and shows that card. The viewer clicks, presses ++space++, or uses the in-card **Next** button to continue. |
+| Mode                   | Behaviour                                                                                                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `continuous` (default) | The video plays normally. Each card appears at its cue start and disappears at its cue end.                                                                       |
+| `stepped`              | The video plays to the start of the next cue, pauses, and shows that card. The viewer clicks, presses ++space++, or uses the in-card **Next** button to continue. |
 
 In stepped mode you can also set an `easing` such as `ease-in-out`. The player
 then moves `currentTime` between stops on a `requestAnimationFrame` loop
@@ -47,10 +47,10 @@ instead of playing natively. See [How playback works](architecture.md).
 
 ## Three ways to load it
 
-| Build | How you use it | Typical use |
-| --- | --- | --- |
-| ESM module | `import { VexyVlip } from "vexy-vlip-js"` | Bundled apps |
-| Web Component | `<vexy-vlip src="…" track="…">` | Plain HTML pages |
+| Build          | How you use it                                                 | Typical use              |
+| -------------- | -------------------------------------------------------------- | ------------------------ |
+| ESM module     | `import { VexyVlip } from "vexy-vlip-js"`                      | Bundled apps             |
+| Web Component  | `<vexy-vlip src="…" track="…">`                                | Plain HTML pages         |
 | Classic global | `<script src="vexy-vlip.global.js">` exposes `window.VexyVlip` | Pages with no build step |
 
 All three share the same engine in `src/player.js`.

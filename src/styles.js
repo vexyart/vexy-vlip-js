@@ -388,7 +388,7 @@ export const CSS = `
 
 /** CSS scoped for shadow DOM use (adds :host sizing). */
 export function shadowCss() {
-  return `:host{display:inline-block;position:relative;max-width:100%}:host([hidden]){display:none}${CSS}`;
+	return `:host{display:inline-block;position:relative;max-width:100%}:host([hidden]){display:none}${CSS}`;
 }
 
 /**
@@ -397,9 +397,9 @@ export function shadowCss() {
  * @param {Document} doc
  */
 export function injectStyles(doc) {
-  if (!doc || doc.getElementById(STYLE_ID)) return;
-  const style = doc.createElement("style");
-  style.id = STYLE_ID;
-  style.textContent = CSS;
-  doc.head.appendChild(style);
+	if (!doc || doc.getElementById(STYLE_ID)) return;
+	const style = doc.createElement("style");
+	style.id = STYLE_ID;
+	style.textContent = CSS;
+	doc.head.appendChild(style);
 }

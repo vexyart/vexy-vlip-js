@@ -12,84 +12,84 @@ cards.
    player root. This works the same for the class and for `<vexy-vlip>`. See
    [Theme shortcuts](options.md#theme-shortcuts).
 
-    ```html
-    <vexy-vlip src="demo.mp4" track="demo.vtt" mode="stepped"
-               card-bg="#10243a" card-fg="#eaf2ff" dim="0.5"></vexy-vlip>
-    ```
+   ```html
+   <vexy-vlip src="demo.mp4" track="demo.vtt" mode="stepped"
+              card-bg="#10243a" card-fg="#eaf2ff" dim="0.5"></vexy-vlip>
+   ```
 
-2. **Your own stylesheet (class build).** The class injects its stylesheet
+1. **Your own stylesheet (class build).** The class injects its stylesheet
    into `<head>` at runtime, after your own styles, and declares the defaults
    on `.vexy-vlip`. Use a more specific selector so your values win:
 
-    ```css
-    #stage.vexy-vlip {
-      --vv-card-bg: #10243a;
-      --vv-card-fg: #eaf2ff;
-      --vv-card-radius: 8px;
-    }
-    ```
+   ```css
+   #stage.vexy-vlip {
+     --vv-card-bg: #10243a;
+     --vv-card-fg: #eaf2ff;
+     --vv-card-radius: 8px;
+   }
+   ```
 
-3. **Inline style on the container (class build).**
+1. **Inline style on the container (class build).**
 
-    ```js
-    stage.style.setProperty("--vv-accent", "#e4572e");
-    new VexyVlip(stage, { src: "demo.mp4", track: "demo.vtt" });
-    ```
+   ```js
+   stage.style.setProperty("--vv-accent", "#e4572e");
+   new VexyVlip(stage, { src: "demo.mp4", track: "demo.vtt" });
+   ```
 
 !!! note "Web Component"
-    `<vexy-vlip>` keeps its stylesheet in a shadow root, and that stylesheet
-    declares the defaults on the inner `.vexy-vlip` element. Custom properties
-    set on the `<vexy-vlip>` host are therefore replaced by those defaults. Use
-    the theme attributes to style the element.
+`<vexy-vlip>` keeps its stylesheet in a shadow root, and that stylesheet
+declares the defaults on the inner `.vexy-vlip` element. Custom properties
+set on the `<vexy-vlip>` host are therefore replaced by those defaults. Use
+the theme attributes to style the element.
 
 ## Card properties
 
-| Property | Default | Controls |
-| --- | --- | --- |
-| `--vv-card-bg` | `#ffffff` | Card background |
-| `--vv-card-bg-stepped` | `var(--vv-card-bg)` | Card background in stepped mode |
-| `--vv-card-fg` | `#1d2430` | Card text colour |
-| `--vv-card-font` | `inherit` | Card font |
-| `--vv-card-padding` | `20px 24px` | Card padding |
-| `--vv-card-radius` | `16px` | Card corner radius |
-| `--vv-card-border` | `0` | Card border |
-| `--vv-card-shadow` | `0 12px 38px rgba(0, 0, 0, 0.34)` | Card shadow |
-| `--vv-card-max-width` | `72%` | Largest card width; the `maxWidth` option also sets it |
-| `--vv-accent` | `#2f6fed` | Link colour and default active-dot colour |
+| Property               | Default                           | Controls                                               |
+| ---------------------- | --------------------------------- | ------------------------------------------------------ |
+| `--vv-card-bg`         | `#ffffff`                         | Card background                                        |
+| `--vv-card-bg-stepped` | `var(--vv-card-bg)`               | Card background in stepped mode                        |
+| `--vv-card-fg`         | `#1d2430`                         | Card text colour                                       |
+| `--vv-card-font`       | `inherit`                         | Card font                                              |
+| `--vv-card-padding`    | `20px 24px`                       | Card padding                                           |
+| `--vv-card-radius`     | `16px`                            | Card corner radius                                     |
+| `--vv-card-border`     | `0`                               | Card border                                            |
+| `--vv-card-shadow`     | `0 12px 38px rgba(0, 0, 0, 0.34)` | Card shadow                                            |
+| `--vv-card-max-width`  | `72%`                             | Largest card width; the `maxWidth` option also sets it |
+| `--vv-accent`          | `#2f6fed`                         | Link colour and default active-dot colour              |
 
 ## Buttons
 
-| Property | Default | Controls |
-| --- | --- | --- |
-| `--vv-next-bg` | `#ffffff` | In-card Next button background (outlined pill by default) |
-| `--vv-next-fg` | `#1d2430` | Next button text colour |
-| `--vv-next-border` | `rgba(0, 0, 0, 0.82)` | Next button border |
-| `--vv-start-bg` | `#1d2430` | Start button background when a title is set |
-| `--vv-start-fg` | `#ffffff` | Start button text colour when a title is set |
-| `--vv-close-fg` | `var(--vv-card-fg)` | Close (×) button colour |
+| Property           | Default               | Controls                                                  |
+| ------------------ | --------------------- | --------------------------------------------------------- |
+| `--vv-next-bg`     | `#ffffff`             | In-card Next button background (outlined pill by default) |
+| `--vv-next-fg`     | `#1d2430`             | Next button text colour                                   |
+| `--vv-next-border` | `rgba(0, 0, 0, 0.82)` | Next button border                                        |
+| `--vv-start-bg`    | `#1d2430`             | Start button background when a title is set               |
+| `--vv-start-fg`    | `#ffffff`             | Start button text colour when a title is set              |
+| `--vv-close-fg`    | `var(--vv-card-fg)`   | Close (×) button colour                                   |
 
 ## Overlay, dots and controls
 
-| Property | Default | Controls |
-| --- | --- | --- |
-| `--vv-overlay-bg` | `rgba(0, 0, 0, 0.7)` | Dim layer behind a resting card or the Start/Replay screen |
-| `--vv-dot` | `rgba(255, 255, 255, 0.45)` | Step-dot colour |
-| `--vv-dot-active` | `var(--vv-accent)` | Active step-dot colour |
-| `--vv-controls-bg` | `rgba(0, 0, 0, 0.55)` | Control bar background |
+| Property           | Default                     | Controls                                                   |
+| ------------------ | --------------------------- | ---------------------------------------------------------- |
+| `--vv-overlay-bg`  | `rgba(0, 0, 0, 0.7)`        | Dim layer behind a resting card or the Start/Replay screen |
+| `--vv-dot`         | `rgba(255, 255, 255, 0.45)` | Step-dot colour                                            |
+| `--vv-dot-active`  | `var(--vv-accent)`          | Active step-dot colour                                     |
+| `--vv-controls-bg` | `rgba(0, 0, 0, 0.55)`       | Control bar background                                     |
 
 ## Title bar
 
 These properties have no declaration on the root; the stylesheet uses the
 listed fallback until you set them.
 
-| Property | Fallback | Controls |
-| --- | --- | --- |
-| `--vv-title-fg` | `rgba(255, 255, 255, 0.92)` | Top-left title colour |
-| `--vv-title-bg` | `rgba(0, 0, 0, 0.45)` | Top-left title background |
-| `--vv-title-size` | `13px` | Top-left title font size |
-| `--vv-title-padding` | `4px 10px` | Top-left title padding |
-| `--vv-title-radius` | `7px` | Top-left title corner radius |
-| `--vv-title-margin` | `10px 12px` | Offset from the corner |
+| Property             | Fallback                    | Controls                     |
+| -------------------- | --------------------------- | ---------------------------- |
+| `--vv-title-fg`      | `rgba(255, 255, 255, 0.92)` | Top-left title colour        |
+| `--vv-title-bg`      | `rgba(0, 0, 0, 0.45)`       | Top-left title background    |
+| `--vv-title-size`    | `13px`                      | Top-left title font size     |
+| `--vv-title-padding` | `4px 10px`                  | Top-left title padding       |
+| `--vv-title-radius`  | `7px`                       | Top-left title corner radius |
+| `--vv-title-margin`  | `10px 12px`                 | Offset from the corner       |
 
 ## Class names for your own CSS
 

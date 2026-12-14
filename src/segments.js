@@ -13,9 +13,9 @@ const EPS = 0.02; // ~half a frame at 24fps; tolerance for float compares.
  * @returns {Array<{index:number, time:number, end:number}>}
  */
 export function stopPoints(cards) {
-  return cards
-    .map((c, i) => ({ index: i, time: c.start, end: c.end }))
-    .sort((a, b) => a.time - b.time);
+	return cards
+		.map((c, i) => ({ index: i, time: c.start, end: c.end }))
+		.sort((a, b) => a.time - b.time);
 }
 
 /**
@@ -24,10 +24,10 @@ export function stopPoints(cards) {
  * @param {number} t
  */
 export function segmentAtTime(cards, t) {
-  for (let i = 0; i < cards.length; i++) {
-    if (t >= cards[i].start - EPS && t < cards[i].end - EPS) return i;
-  }
-  return -1;
+	for (let i = 0; i < cards.length; i++) {
+		if (t >= cards[i].start - EPS && t < cards[i].end - EPS) return i;
+	}
+	return -1;
 }
 
 /**
@@ -38,16 +38,16 @@ export function segmentAtTime(cards, t) {
  * @param {number} [eps]
  */
 export function nextStop(cards, t, eps = EPS) {
-  let best = -1;
-  let bestTime = Infinity;
-  for (let i = 0; i < cards.length; i++) {
-    const s = cards[i].start;
-    if (s > t + eps && s < bestTime) {
-      bestTime = s;
-      best = i;
-    }
-  }
-  return best;
+	let best = -1;
+	let bestTime = Infinity;
+	for (let i = 0; i < cards.length; i++) {
+		const s = cards[i].start;
+		if (s > t + eps && s < bestTime) {
+			bestTime = s;
+			best = i;
+		}
+	}
+	return best;
 }
 
 /**
@@ -57,16 +57,16 @@ export function nextStop(cards, t, eps = EPS) {
  * @param {number} [eps]
  */
 export function prevStop(cards, t, eps = EPS) {
-  let best = -1;
-  let bestTime = -Infinity;
-  for (let i = 0; i < cards.length; i++) {
-    const s = cards[i].start;
-    if (s < t - eps && s > bestTime) {
-      bestTime = s;
-      best = i;
-    }
-  }
-  return best;
+	let best = -1;
+	let bestTime = -Infinity;
+	for (let i = 0; i < cards.length; i++) {
+		const s = cards[i].start;
+		if (s < t - eps && s > bestTime) {
+			bestTime = s;
+			best = i;
+		}
+	}
+	return best;
 }
 
 /**
@@ -77,16 +77,16 @@ export function prevStop(cards, t, eps = EPS) {
  * @param {number} [eps]
  */
 export function currentStop(cards, t, eps = EPS) {
-  let best = -1;
-  let bestTime = -Infinity;
-  for (let i = 0; i < cards.length; i++) {
-    const s = cards[i].start;
-    if (s <= t + eps && s > bestTime) {
-      bestTime = s;
-      best = i;
-    }
-  }
-  return best;
+	let best = -1;
+	let bestTime = -Infinity;
+	for (let i = 0; i < cards.length; i++) {
+		const s = cards[i].start;
+		if (s <= t + eps && s > bestTime) {
+			bestTime = s;
+			best = i;
+		}
+	}
+	return best;
 }
 
 export { EPS };

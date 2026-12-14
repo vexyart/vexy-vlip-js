@@ -32,12 +32,12 @@ Click the **Export** button in the toolbar.
 
 All values are percentages of the video box.
 
-| Setting | Effect |
-| --- | --- |
-| `position:N%[,line-left\|center\|line-right]` | Horizontal pin. The optional position-align picks which edge or the centre of the card sits at that point. |
-| `line:N%[,start\|center\|end]` | Vertical pin. The optional line-align picks the edge: `start` is the top, `end` is the bottom. |
-| `size:N%` | Card width as a percentage of the video width. |
-| `align:start\|center\|end` | Text alignment. It is also the default position-align when that is omitted. `left` and `right` are read as `start` and `end`. |
+| Setting                                       | Effect                                                                                                                        |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `position:N%[,line-left\|center\|line-right]` | Horizontal pin. The optional position-align picks which edge or the centre of the card sits at that point.                    |
+| `line:N%[,start\|center\|end]`                | Vertical pin. The optional line-align picks the edge: `start` is the top, `end` is the bottom.                                |
+| `size:N%`                                     | Card width as a percentage of the video width.                                                                                |
+| `align:start\|center\|end`                    | Text alignment. It is also the default position-align when that is omitted. `left` and `right` are read as `start` and `end`. |
 
 The position-align and line-align values combine into one of nine anchor
 points. For example, `line-right` with `end` gives `bottom-right`, and `center`
@@ -83,25 +83,25 @@ shown as plain text, so a typo never produces a blank card.
 
 Every field is optional, but give one of `text` or `html`.
 
-| Field | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `text` | string | — | Plain text with the markdown subset. |
-| `html` | string | — | Trusted HTML. Filtered only when the `sanitize` option is on. |
-| `x` | number or string | derived | Horizontal anchor. A number is a percentage of the width; a string is a CSS length. |
-| `y` | number or string | derived | Vertical anchor. A number is a percentage of the height. |
-| `w` | number or string | `auto` | Card width. |
-| `anchor` | enum | `bottom` | Which point of the card sits at (`x`, `y`): `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`. |
-| `align` | enum | `start` | Text alignment inside the card. |
-| `bg` | string | theme | Card background: any CSS colour or gradient. |
-| `fg` | string | theme | Text colour. |
-| `font` | string | theme | CSS `font` shorthand or family. |
-| `padding` | string | theme | CSS padding. |
-| `radius` | number or string | theme | Border radius. |
-| `border` | string | theme | CSS border. |
-| `shadow` | string | theme | CSS box-shadow. |
-| `opacity` | number | `1` | Applied to a solid `bg` colour only. |
-| `class` | string | — | Extra class names for your own CSS. |
-| `enter` / `exit` | enum | `fade` | Per-card transition: `fade`, `slide-up`, `slide-down`, `none`. |
+| Field            | Type             | Default  | Notes                                                                                                                                           |
+| ---------------- | ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`           | string           | —        | Plain text with the markdown subset.                                                                                                            |
+| `html`           | string           | —        | Trusted HTML. Filtered only when the `sanitize` option is on.                                                                                   |
+| `x`              | number or string | derived  | Horizontal anchor. A number is a percentage of the width; a string is a CSS length.                                                             |
+| `y`              | number or string | derived  | Vertical anchor. A number is a percentage of the height.                                                                                        |
+| `w`              | number or string | `auto`   | Card width.                                                                                                                                     |
+| `anchor`         | enum             | `bottom` | Which point of the card sits at (`x`, `y`): `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`. |
+| `align`          | enum             | `start`  | Text alignment inside the card.                                                                                                                 |
+| `bg`             | string           | theme    | Card background: any CSS colour or gradient.                                                                                                    |
+| `fg`             | string           | theme    | Text colour.                                                                                                                                    |
+| `font`           | string           | theme    | CSS `font` shorthand or family.                                                                                                                 |
+| `padding`        | string           | theme    | CSS padding.                                                                                                                                    |
+| `radius`         | number or string | theme    | Border radius.                                                                                                                                  |
+| `border`         | string           | theme    | CSS border.                                                                                                                                     |
+| `shadow`         | string           | theme    | CSS box-shadow.                                                                                                                                 |
+| `opacity`        | number           | `1`      | Applied to a solid `bg` colour only.                                                                                                            |
+| `class`          | string           | —        | Extra class names for your own CSS.                                                                                                             |
+| `enter` / `exit` | enum             | `fade`   | Per-card transition: `fade`, `slide-up`, `slide-down`, `none`.                                                                                  |
 
 Placement priority is: JSON `x`/`y`/`w`/`anchor`, then the cue's own
 `position`/`line`/`size`, then the default (bottom-centre at `y` = 88 %). An
@@ -110,14 +110,14 @@ unknown `anchor` value falls back to `bottom`.
 ## Security
 
 !!! warning "Treat the WebVTT file as trusted content"
-    Plain-text cards and JSON `text` cards are always HTML-escaped. A JSON
-    `html` card is inserted as-is. With `sanitize: true` the player removes
-    `<script>`, `<style>`, `<iframe>`, `<object>` and `<embed>` elements,
-    `on*` attributes, and `href`/`src` values starting with `javascript:`.
-    This is a convenience filter, not a hardened sanitiser: it does not cover
-    `data:` URLs, `srcdoc`, SVG `<use>`, `formaction` or CSS `url()`. For
-    untrusted input, sanitise upstream with a vetted library such as
-    DOMPurify.
+Plain-text cards and JSON `text` cards are always HTML-escaped. A JSON
+`html` card is inserted as-is. With `sanitize: true` the player removes
+`<script>`, `<style>`, `<iframe>`, `<object>` and `<embed>` elements,
+`on*` attributes, and `href`/`src` values starting with `javascript:`.
+This is a convenience filter, not a hardened sanitiser: it does not cover
+`data:` URLs, `srcdoc`, SVG `<use>`, `formaction` or CSS `url()`. For
+untrusted input, sanitise upstream with a vetted library such as
+DOMPurify.
 
 ## Checking a track without a browser
 

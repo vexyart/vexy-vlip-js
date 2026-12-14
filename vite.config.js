@@ -10,24 +10,32 @@
 import { defineConfig } from "vite";
 
 const TARGETS = {
-  element: { entry: "src/element.js", format: "es", file: "vexy-vlip.element.js" },
-  global: { entry: "src/global.js", format: "iife", file: "vexy-vlip.global.js" },
+	element: {
+		entry: "src/element.js",
+		format: "es",
+		file: "vexy-vlip.element.js",
+	},
+	global: {
+		entry: "src/global.js",
+		format: "iife",
+		file: "vexy-vlip.global.js",
+	},
 };
 
 export default defineConfig(() => {
-  const which = process.env.VEXY_BUILD === "global" ? "global" : "element";
-  const t = TARGETS[which];
-  return {
-    build: {
-      outDir: "dist",
-      emptyOutDir: which === "element", // only the first pass clears dist
-      sourcemap: true,
-      lib: {
-        entry: t.entry,
-        name: "VexyVlip",
-        formats: [t.format],
-        fileName: () => t.file,
-      },
-    },
-  };
+	const which = process.env.VEXY_BUILD === "global" ? "global" : "element";
+	const t = TARGETS[which];
+	return {
+		build: {
+			outDir: "dist",
+			emptyOutDir: which === "element", // only the first pass clears dist
+			sourcemap: true,
+			lib: {
+				entry: t.entry,
+				name: "VexyVlip",
+				formats: [t.format],
+				fileName: () => t.file,
+			},
+		},
+	};
 });

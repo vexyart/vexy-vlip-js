@@ -14,41 +14,41 @@ your own.
 
 1. Create `demo.vtt` next to the video:
 
-    ```webvtt
-    WEBVTT
+   ```webvtt
+   WEBVTT
 
-    step-1
-    00:02.000 --> 00:03.500
-    This is a **plain-text** card near the bottom.
+   step-1
+   00:02.000 --> 00:03.500
+   This is a **plain-text** card near the bottom.
 
-    step-2
-    00:04.000 --> 00:05.500 position:18% line:30% size:34% align:start
-    A card placed top-left via native WebVTT cue settings.
+   step-2
+   00:04.000 --> 00:05.500 position:18% line:30% size:34% align:start
+   A card placed top-left via native WebVTT cue settings.
 
-    step-3
-    00:06.000 --> 00:07.500
-    { "text": "A JSON card with a custom backdrop.", "x": 50, "y": 50, "anchor": "center", "bg": "#10243a", "fg": "#eaf2ff", "radius": 16 }
-    ```
+   step-3
+   00:06.000 --> 00:07.500
+   { "text": "A JSON card with a custom backdrop.", "x": 50, "y": 50, "anchor": "center", "bg": "#10243a", "fg": "#eaf2ff", "radius": 16 }
+   ```
 
-    Each cue is one card. `step-1` uses the default placement, `step-2` uses
-    WebVTT cue settings, and `step-3` is a JSON card with its own colours.
+   Each cue is one card. `step-1` uses the default placement, `step-2` uses
+   WebVTT cue settings, and `step-3` is a JSON card with its own colours.
 
-2. Create `index.html` that loads the element build and places the player:
+1. Create `index.html` that loads the element build and places the player:
 
-    ```html
-    <!doctype html>
-    <meta charset="utf-8">
-    <script type="module"
-      src="https://cdn.jsdelivr.net/npm/vexy-vlip-js@1/dist/vexy-vlip.element.js"></script>
+   ```html
+   <!doctype html>
+   <meta charset="utf-8">
+   <script type="module"
+     src="https://cdn.jsdelivr.net/npm/vexy-vlip-js@1/dist/vexy-vlip.element.js"></script>
 
-    <vexy-vlip src="demo.mp4" track="demo.vtt" mode="stepped" muted
-               video-title="My first explainer"></vexy-vlip>
-    ```
+   <vexy-vlip src="demo.mp4" track="demo.vtt" mode="stepped" muted
+              video-title="My first explainer"></vexy-vlip>
+   ```
 
-3. Serve the folder, for example with `npx vite` or `python3 -m http.server`,
+1. Serve the folder, for example with `npx vite` or `python3 -m http.server`,
    and open the page.
 
-4. Click **Start →**. The video plays to 2 s, pauses, dims, and shows the first
+1. Click **Start →**. The video plays to 2 s, pauses, dims, and shows the first
    card. Click the card, the video, or **Next →**, or press ++space++, to play
    to the next card. After the last card the next advance plays to the end of
    the video, and a **Replay ↻** button appears.
@@ -57,39 +57,43 @@ your own.
 
 === "ES module"
 
-    ```js
-    import { VexyVlip } from "vexy-vlip-js";
+````
+```js
+import { VexyVlip } from "vexy-vlip-js";
 
-    const stage = document.querySelector("#stage");
-    const vlip = new VexyVlip(stage, {
-      src: "demo.mp4",
-      track: "demo.vtt",
-      mode: "stepped",   // "continuous" | "stepped"
-      controls: true,
-    });
+const stage = document.querySelector("#stage");
+const vlip = new VexyVlip(stage, {
+  src: "demo.mp4",
+  track: "demo.vtt",
+  mode: "stepped",   // "continuous" | "stepped"
+  controls: true,
+});
 
-    // Methods can be called at once; the track loads asynchronously.
-    document.querySelector("#next").addEventListener("click", () => vlip.next());
+// Methods can be called at once; the track loads asynchronously.
+document.querySelector("#next").addEventListener("click", () => vlip.next());
 
-    // Events bubble from the container element.
-    stage.addEventListener("vexyvlip:stop", (e) => {
-      console.log("paused at segment", e.detail.index);
-    });
-    ```
+// Events bubble from the container element.
+stage.addEventListener("vexyvlip:stop", (e) => {
+  console.log("paused at segment", e.detail.index);
+});
+```
+````
 
 === "Classic global"
 
-    ```html
-    <script src="vexy-vlip.global.js"></script>
-    <script>
-      // window.VexyVlip is the class; <vexy-vlip> is also registered.
-      const vlip = new VexyVlip(document.querySelector("#stage"), {
-        src: "demo.mp4",
-        track: "demo.vtt",
-        mode: "continuous",
-      });
-    </script>
-    ```
+````
+```html
+<script src="vexy-vlip.global.js"></script>
+<script>
+  // window.VexyVlip is the class; <vexy-vlip> is also registered.
+  const vlip = new VexyVlip(document.querySelector("#stage"), {
+    src: "demo.mp4",
+    track: "demo.vtt",
+    mode: "continuous",
+  });
+</script>
+```
+````
 
 The container you pass to the constructor receives the class `vexy-vlip`, a
 `<video>` element, and the card layer. If you pass an existing `<video>`

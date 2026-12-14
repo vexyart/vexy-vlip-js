@@ -100,3 +100,9 @@ First stable release. A stop-motion redesign so stepped mode reads like a guided
 - **8 Playwright-library e2e checks** (`tests/e2e/run-e2e.mjs`): ready/segment count, stepped pause-at-first-cue with card shown, advancing twice, continuous card-on-play, control-bar dot count, `prev()` navigation, a cue at `00:00` not being skipped, and `destroy()` removing all chrome; the runner uses the Playwright library API directly (not `@playwright/test`) to avoid ESM loader issues under Node 26.
 - **GitHub Pages demo site** (`docs/`): landing page with live demo, plus `demo-module.html`, `demo-component.html`, and `demo-library.html`; deployed to GitHub Pages from `main`/`docs` on push, with a CI workflow running unit + e2e checks.
 - **Reference testdata** (`testdata/`): Vexy Playlines screen recording captured via Playwright video, transcoded to faststart MP4, with an authored `playlines.vtt` tracking the meaningful interaction moments; `sample.vtt` mixing plain-text and JSON cues for unit tests and manual demos.
+
+## 2026-10-18: documentation plugins
+
+- Use MaterialX search, inherited metadata and a topic index; keep ordered navigation in awesome-nav.
+- The documentation wrapper installs the plugins required by this site.
+- Strict documentation build and rendered output checks passed.

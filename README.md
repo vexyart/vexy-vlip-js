@@ -112,12 +112,12 @@ Click the **Export** button in the toolbar.
 
 Supported cue settings (all percentages):
 
-| Setting | Effect |
-| --- | --- |
+| Setting                                       | Effect                                                                                              |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `position:N%[,line-left\|center\|line-right]` | Horizontal pin (% of width); the optional **position-align** picks the box edge/centre pinned there |
-| `line:N%[,start\|center\|end]` | Vertical pin (% of height); the optional **line-align** picks the edge (`start`=top, `end`=bottom) |
-| `size:N%` | Card width as % of video width |
-| `align:start\|center\|end` | Text alignment (also the default position-align when that's omitted) |
+| `line:N%[,start\|center\|end]`                | Vertical pin (% of height); the optional **line-align** picks the edge (`start`=top, `end`=bottom)  |
+| `size:N%`                                     | Card width as % of video width                                                                      |
+| `align:start\|center\|end`                    | Text alignment (also the default position-align when that's omitted)                                |
 
 `position-align` × `line-align` resolve to the nine-point anchor — e.g. `line-right` + `end` = `bottom-right`, `center` + `start` = `top`. With no `line`, the card sits at the bottom. So everything the JSON `anchor` does is expressible in pure WebVTT (this is how `testdata/playlines.vtt` is authored — no JSON).
 
@@ -141,22 +141,22 @@ When `x`/`y`/`w` are absent, placement falls back to the cue's native `position`
 
 ## Methods
 
-| Method | Description |
-| --- | --- |
-| `play()` | Play. In stepped mode, advances to the next stop point. |
-| `pause()` | Pause and cancel any eased travel. |
-| `toggle()` | Play/pause toggle (stepped: advance or pause mid-travel). |
-| `next()` | Jump to the next segment. |
-| `prev()` | Jump to the previous segment. |
-| `close()` | Dismiss the cards: switch to continuous mode and resume playback (no-op in continuous). |
-| `replay()` | Restart playback from the beginning (same as the Replay CTA). |
-| `seekTo(time)` | Seek to an absolute time in seconds. |
-| `goToSegment(i)` | Seek to segment `i` and show its card. |
-| `setMode(mode)` | Switch `"continuous"` / `"stepped"` live. |
-| `setEasing(easing)` | Change easing live. |
-| `showCard(i)` / `hideCard()` | Manual card control. |
-| `getSegments()` | Parsed segment array (read-only copy). |
-| `destroy()` | Remove DOM, listeners, and frame-callback handles. |
+| Method                       | Description                                                                             |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| `play()`                     | Play. In stepped mode, advances to the next stop point.                                 |
+| `pause()`                    | Pause and cancel any eased travel.                                                      |
+| `toggle()`                   | Play/pause toggle (stepped: advance or pause mid-travel).                               |
+| `next()`                     | Jump to the next segment.                                                               |
+| `prev()`                     | Jump to the previous segment.                                                           |
+| `close()`                    | Dismiss the cards: switch to continuous mode and resume playback (no-op in continuous). |
+| `replay()`                   | Restart playback from the beginning (same as the Replay CTA).                           |
+| `seekTo(time)`               | Seek to an absolute time in seconds.                                                    |
+| `goToSegment(i)`             | Seek to segment `i` and show its card.                                                  |
+| `setMode(mode)`              | Switch `"continuous"` / `"stepped"` live.                                               |
+| `setEasing(easing)`          | Change easing live.                                                                     |
+| `showCard(i)` / `hideCard()` | Manual card control.                                                                    |
+| `getSegments()`              | Parsed segment array (read-only copy).                                                  |
+| `destroy()`                  | Remove DOM, listeners, and frame-callback handles.                                      |
 
 **Getters:** `segments`, `currentSegment`, `currentTime`, `duration`, `mode`, `playing`, `ready`.
 
@@ -164,20 +164,20 @@ When `x`/`y`/`w` are absent, placement falls back to the cue's native `position`
 
 All events dispatch on the container element with the `vexyvlip:` prefix and bubble:
 
-| Event | Detail |
-| --- | --- |
-| `vexyvlip:ready` | `{ segments: number }` |
-| `vexyvlip:play` | `{}` |
-| `vexyvlip:pause` | `{}` |
-| `vexyvlip:ended` | `{}` |
-| `vexyvlip:segmententer` | `{ index, segment }` |
-| `vexyvlip:segmentexit` | `{ index }` |
-| `vexyvlip:cardshow` | `{ index, segment }` |
-| `vexyvlip:cardhide` | `{}` |
-| `vexyvlip:stop` | `{ index }` — stepped mode: reached a stop point |
-| `vexyvlip:close` | `{}` — the × was used to drop to plain video mode |
-| `vexyvlip:replay` | `{}` — the Replay CTA restarted playback from the top |
-| `vexyvlip:error` | `{ error, phase }` |
+| Event                   | Detail                                                |
+| ----------------------- | ----------------------------------------------------- |
+| `vexyvlip:ready`        | `{ segments: number }`                                |
+| `vexyvlip:play`         | `{}`                                                  |
+| `vexyvlip:pause`        | `{}`                                                  |
+| `vexyvlip:ended`        | `{}`                                                  |
+| `vexyvlip:segmententer` | `{ index, segment }`                                  |
+| `vexyvlip:segmentexit`  | `{ index }`                                           |
+| `vexyvlip:cardshow`     | `{ index, segment }`                                  |
+| `vexyvlip:cardhide`     | `{}`                                                  |
+| `vexyvlip:stop`         | `{ index }` — stepped mode: reached a stop point      |
+| `vexyvlip:close`        | `{}` — the × was used to drop to plain video mode     |
+| `vexyvlip:replay`       | `{}` — the Replay CTA restarted playback from the top |
+| `vexyvlip:error`        | `{ error, phase }`                                    |
 
 ## Keyboard shortcuts
 

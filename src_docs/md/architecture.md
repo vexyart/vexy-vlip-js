@@ -6,26 +6,26 @@ card. It follows the five-cue `sample.vtt` used by the demos: cards start at
 
 ## Source layout
 
-| File | Role |
-| --- | --- |
-| `src/index.js` | Public ESM entry. Re-exports the class and helpers; registers nothing. |
-| `src/player.js` | The `VexyVlip` class: DOM, loading, both playback modes, eased travel, Start/Replay screen, events. |
-| `src/vtt.js` | Pure WebVTT parsing and cue-to-card conversion. No DOM. |
-| `src/segments.js` | Pure stop-point navigation: `nextStop`, `prevStop`, `currentStop`, `segmentAtTime`. |
-| `src/cards.js` | Builds card elements and applies placement and inline styles. |
-| `src/styles.js` | The stylesheet as a string, for the shadow root or one `<head>` injection. |
-| `src/element.js` | The `<vexy-vlip>` custom element. |
-| `src/global.js` | Entry for the classic-script IIFE build. |
+| File              | Role                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `src/index.js`    | Public ESM entry. Re-exports the class and helpers; registers nothing.                              |
+| `src/player.js`   | The `VexyVlip` class: DOM, loading, both playback modes, eased travel, Start/Replay screen, events. |
+| `src/vtt.js`      | Pure WebVTT parsing and cue-to-card conversion. No DOM.                                             |
+| `src/segments.js` | Pure stop-point navigation: `nextStop`, `prevStop`, `currentStop`, `segmentAtTime`.                 |
+| `src/cards.js`    | Builds card elements and applies placement and inline styles.                                       |
+| `src/styles.js`   | The stylesheet as a string, for the shadow root or one `<head>` injection.                          |
+| `src/element.js`  | The `<vexy-vlip>` custom element.                                                                   |
+| `src/global.js`   | Entry for the classic-script IIFE build.                                                            |
 
 ## Loading
 
 1. The constructor merges your options over `DEFAULTS`, creates the `<video>`,
    the card layer, the controls and the Start/Replay screen, and attaches
    listeners.
-2. If `vtt` is empty and `track` is set, the player downloads the track with
+1. If `vtt` is empty and `track` is set, the player downloads the track with
    `fetch()`. A failed request emits `vexyvlip:error` with `phase: "track"`.
-3. The text goes through `parseCards()`, which produces one card model per cue.
-4. When both the video metadata and the cards are in, the player is ready. It
+1. The text goes through `parseCards()`, which produces one card model per cue.
+1. When both the video metadata and the cards are in, the player is ready. It
    applies `startSegment` or `startAt`, emits `vexyvlip:ready`, and either
    starts playback (continuous mode with `autoplay`), opens on the start
    segment, or shows the Start screen over the dimmed first frame.
@@ -52,14 +52,14 @@ back-to-back cues each get their own stop.
 
 1. The viewer advances (click, ++space++, **Next**, or `next()`). The current
    card hides and the player emits `segmentexit` and `cardhide`.
-2. The target is the start of the next card. With `sample.vtt`, resting on
+1. The target is the start of the next card. With `sample.vtt`, resting on
    card 0 (2 s) gives a target of 4 s.
-3. With `easing: "linear"` the video plays natively. On each frame the player
+1. With `easing: "linear"` the video plays natively. On each frame the player
    checks `currentTime + 0.02 >= target`, stopping slightly early to avoid
    overshoot.
-4. At the stop the player pauses, snaps `currentTime` to exactly the cue start,
+1. At the stop the player pauses, snaps `currentTime` to exactly the cue start,
    shows the card, and emits `segmententer`, `cardshow` and `stop`.
-5. After the last card, the next advance plays to the end of the video. The
+1. After the last card, the next advance plays to the end of the video. The
    player emits `ended` and shows the Replay screen.
 
 `prev()` goes back by one index and shows that card immediately, with no
@@ -71,18 +71,19 @@ When `easing` is `ease-in`, `ease-out` or `ease-in-out`, stepped advances do
 not use native playback:
 
 1. The video pauses and is muted, because scrubbed audio is unusable.
-2. A `requestAnimationFrame` loop sets `currentTime` from the current stop to
+
+1. A `requestAnimationFrame` loop sets `currentTime` from the current stop to
    the target. The trip takes `(target − start) / playbackRate` seconds of wall
    time, and progress is mapped through the curve:
 
-    | Easing | Curve `f(p)` |
-    | --- | --- |
-    | `linear` | `p` |
-    | `ease-in` | `p²` |
-    | `ease-out` | `1 − (1 − p)²` |
-    | `ease-in-out` | `p² (3 − 2p)` (smoothstep) |
+   | Easing        | Curve `f(p)`               |
+   | ------------- | -------------------------- |
+   | `linear`      | `p`                        |
+   | `ease-in`     | `p²`                       |
+   | `ease-out`    | `1 − (1 − p)²`             |
+   | `ease-in-out` | `p² (3 − 2p)` (smoothstep) |
 
-3. At the target the original mute state is restored and the stop is handled
+1. At the target the original mute state is restored and the stop is handled
    as in step 4 above.
 
 Eased travel depends on fast seeking. Encode the video with fast-start and a
