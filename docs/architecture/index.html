@@ -712,6 +712,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -949,11 +977,15 @@ playback.</p>
 <p>When <code>easing</code> is <code>ease-in</code>, <code>ease-out</code> or <code>ease-in-out</code>, stepped advances do
 not use native playback:</p>
 <ol>
-<li>The video pauses and is muted, because scrubbed audio is unusable.</li>
+<li>
+<p>The video pauses and is muted, because scrubbed audio is unusable.</p>
+</li>
 <li>
 <p>A <code>requestAnimationFrame</code> loop sets <code>currentTime</code> from the current stop to
    the target. The trip takes <code>(target − start) / playbackRate</code> seconds of wall
    time, and progress is mapped through the curve:</p>
+</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -980,11 +1012,9 @@ not use native playback:</p>
 </tr>
 </tbody>
 </table>
-</li>
-<li>
-<p>At the target the original mute state is restored and the stop is handled
-   as in step 4 above.</p>
-</li>
+<ol>
+<li>At the target the original mute state is restored and the stop is handled
+   as in step 4 above.</li>
 </ol>
 <p>Eased travel depends on fast seeking. Encode the video with fast-start and a
 short GOP; see <a href="../installation/#prepare-your-media">Installation</a>.</p>
@@ -1011,6 +1041,17 @@ Transcoding, adaptive streaming, analytics and editing are out of scope.</p>
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 

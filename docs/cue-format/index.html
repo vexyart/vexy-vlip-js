@@ -713,6 +713,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1064,6 +1092,7 @@ unknown <code>anchor</code> value falls back to <code>bottom</code>.</p>
 <h2 id="security">Security<a aria-label="Permanent link" class="headerlink" href="#security" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Treat the WebVTT file as trusted content</p>
+</div>
 <p>Plain-text cards and JSON <code>text</code> cards are always HTML-escaped. A JSON
 <code>html</code> card is inserted as-is. With <code>sanitize: true</code> the player removes
 <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code> and <code>&lt;embed&gt;</code> elements,
@@ -1072,7 +1101,6 @@ This is a convenience filter, not a hardened sanitiser: it does not cover
 <code>data:</code> URLs, <code>srcdoc</code>, SVG <code>&lt;use&gt;</code>, <code>formaction</code> or CSS <code>url()</code>. For
 untrusted input, sanitise upstream with a vetted library such as
 DOMPurify.</p>
-</div>
 <h2 id="checking-a-track-without-a-browser">Checking a track without a browser<a aria-label="Permanent link" class="headerlink" href="#checking-a-track-without-a-browser" title="Permanent link">&para;</a></h2>
 <p>The parser is pure JavaScript, so you can inspect a track under Node.js:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">readFileSync</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:fs"</span><span class="p">;</span>
@@ -1090,6 +1118,17 @@ DOMPurify.</p>
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 
